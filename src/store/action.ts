@@ -17,7 +17,7 @@ const filterOffers = createAction<string>(Actions.FILTER_OFFERS)
 const setActiveMarker = createAction<Location | undefined>(Actions.SET_ACTIVE_MARKER)
 const setLoadingStatus = createAction<boolean>(Actions.SET_LOADING_STATUS)
 const changeAuthStatus = createAction<string>(Actions.CHANGE_AUTH_STATUS)
-const setUserData = createAction<UserInfo>(Actions.SET_USER_DATA)
+const setUserData = createAction<UserInfo | undefined>(Actions.SET_USER_DATA)
 
 export {
     changeCity,

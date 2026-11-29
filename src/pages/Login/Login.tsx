@@ -29,7 +29,6 @@ const Login = () => {
 
     if (emailPattern.test(email) && passwordPattern.test(password)) {
       const result = await dispatch(logInAction({ email, password }))
-      console.log(email, password);
 
       if (logInAction.fulfilled.match(result)) {
         navigate(AppPaths.Main)
