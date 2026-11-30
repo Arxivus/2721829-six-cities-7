@@ -1,5 +1,5 @@
 import OffersList from "../../components/offers-list/offers-list";
-import { City, Offer } from "../../types/types";
+import { City } from "../../types/types";
 import Map from "../../components/map/map";
 import CitiesList from "../../components/cities-list/cities-list";
 import { cities, filterVariants } from "../../const";
@@ -16,6 +16,7 @@ import {
   isLoadingOffers,
   selectOffersByCity,
 } from '../../store/selectors'
+import MainEmpty from "../main-empty/main-empty";
 
 
 const MainPage = () => {
@@ -38,7 +39,7 @@ const MainPage = () => {
   }
 
   return (
-
+    currentOffers.length != 0 ?
     <div className="page page--gray page--main">
       <Header />
       <main className="page__main page__main--index">
@@ -82,6 +83,7 @@ const MainPage = () => {
         </div>
       </main>
     </div>
+    : <MainEmpty />
   )
 }
 

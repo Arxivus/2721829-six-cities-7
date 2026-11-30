@@ -3,14 +3,16 @@ import { AppPaths } from "../../App"
 import { AuthorizationStatus } from "../../const"
 import { useSelector } from "react-redux/es/hooks/useSelector"
 import { useDispatch } from "react-redux"
-import { RootState, AppDispatch } from "../../store"
+import { AppDispatch } from "../../store"
 import { changeAuthStatus, setUserData } from "../../store/user-process/user-reducer"
+import { getAuthorizationStatus, getFavoriteOffers, getUser } from "../../store/selectors"
 
 const Header = () => {
     const dispatch = useDispatch<AppDispatch>()
 
-    const authStatus = useSelector((state: RootState) => state.userInfo.authorizationStatus)
-    const user = useSelector((state: RootState) => state.userInfo.user)
+    const authStatus = useSelector(getAuthorizationStatus)
+    const user = useSelector(getUser)
+    const favoritesCount = useSelector(getFavoriteOffers).length
 
     const handleSignOut = () => {
         localStorage.removeItem('six-cities-token')
@@ -40,20 +42,20 @@ const Header = () => {
                                 authStatus === AuthorizationStatus.Auth ?
                                     <>
                                         <li className="header__nav-item user">
-                                            <a className="header__nav-link header__nav-link--profile" href="#">
+                                            <Link to={AppPaths.Favorites} className="header__nav-link header__nav-link--profile">
                                                 <div className="header__avatar-wrapper user__avatar-wrapper">
                                                 </div>
                                                 <span className="header__user-name user__name">{user?.email}</span>
-                                                <span className="header__favorite-count">3</span>
-                                            </a>
+                                                <span className="header__favorite-count">{favoritesCount}</span>
+                                            </Link>
                                         </li>
                                         <li className="header__nav-item">
-                                                <span
-                                                    className="header__signout"
-                                                    onClick={handleSignOut}
-                                                >
-                                                    Sign out
-                                                </span>
+                                            <span
+                                                className="header__signout"
+                                                onClick={handleSignOut}
+                                            >
+                                                Sign out
+                                            </span>
                                         </li>
                                     </>
                                     :

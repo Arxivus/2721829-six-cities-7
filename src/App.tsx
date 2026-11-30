@@ -8,7 +8,7 @@ import PrivateRoute from './components/private-route/private-route';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSelector } from "react-redux/es/hooks/useSelector";
-import { fetchAuthAction, fetchOffersAction } from './store/api-actions';
+import { fetchAuthAction, fetchFavoritesAction, fetchOffersAction } from './store/api-actions';
 import { RootState, AppDispatch } from './store/index';
 
 
@@ -29,6 +29,7 @@ const App = () => {
   useEffect(() => {
     dispatch(fetchOffersAction())
     dispatch(fetchAuthAction())
+    dispatch(fetchFavoritesAction())
 
   }, [dispatch])
 
@@ -47,7 +48,7 @@ const App = () => {
           path={AppPaths.Favorites}
           element={
             <PrivateRoute>
-              <Favorites offers={[]} />
+              <Favorites />
             </PrivateRoute>
           }
         />

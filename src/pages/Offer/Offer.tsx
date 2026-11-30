@@ -67,7 +67,7 @@ const Offer = () => {
     notFound ? <Navigate to={AppPaths.NotFound} />
       :
       <div className="page">
-        <Header/>
+        <Header />
         {
           !isLoading && offer ?
             <main className="page__main page__main--offer">
@@ -86,9 +86,13 @@ const Offer = () => {
 
                 <div className="offer__container container">
                   <div className="offer__wrapper">
-                    <div className="offer__mark">
-                      <span>{offer?.isPremium}</span>
-                    </div>
+                    {
+                      offer?.isPremium &&
+                      <div className="offer__mark">
+                        <span>Premium</span>
+                      </div>
+                    }
+
 
                     <div className="offer__name-wrapper">
                       <h1 className="offer__name">

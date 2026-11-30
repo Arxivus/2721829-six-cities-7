@@ -7,7 +7,8 @@ const APIRoutes = {
     Login: '/login',
     Offers: '/offers',
     Offer: (id: string) => `/offers/${id}`,
-    Favorite: '/favorite'
+    Favorite: (id: string, status: number) => `/favorite/${id}/${status}`,
+    Favorites: '/favorite'
 
 } as const
 
