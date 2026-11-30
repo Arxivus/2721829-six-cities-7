@@ -1,31 +1,43 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { OffersStorage } from "./store";
+import { OffersStorage } from "./root-reducer";
 import { AxiosInstance, AxiosError } from "axios";
-import { changeAuthStatus, fillByOffers, setLoadingStatus, setUserData } from "./action";
 import { APIRoutes } from "../api/api";
 import { AuthData, Offer, UserInfo } from "../types/types";
 import { AuthorizationStatus } from "../const";
+import { fillByOffers, setLoadingStatus } from "./offers-process/offers-reducer";
+import { changeAuthStatus, setUserData } from "./user-process/user-reducer";
+import { RootState } from ".";
 
 const fetchOffersAction = createAsyncThunk<void, undefined, {
-  state: OffersStorage,
+  state: RootState,
   extra: AxiosInstance,
 
 }>(
   'data/fetchOffers',
   async (_arg, { dispatch, extra: api }) => {
+    try {
+      dispatch(setLoadingStatus(true))
+      const { data } = await api.get<Offer[]>(APIRoutes.Offers)
 
-    dispatch(setLoadingStatus(true))
-    const { data } = await api.get<Offer[]>(APIRoutes.Offers)
+      dispatch(setLoadingStatus(false))
+      dispatch(fillByOffers(data))
 
-    dispatch(setLoadingStatus(false))
-    dispatch(fillByOffers(data))
+    } catch (e) {
+      const error = e as AxiosError;
+      if (error.response?.status === 401) {
+        dispatch(fillByOffers([]))
+      }
+
+    } finally {
+      dispatch(setLoadingStatus(false))
+    }
   },
 )
 
 
 
 const fetchAuthAction = createAsyncThunk<void, undefined, {
-  state: OffersStorage,
+  state: RootState,
   extra: AxiosInstance,
 
 }>(
@@ -37,7 +49,6 @@ const fetchAuthAction = createAsyncThunk<void, undefined, {
       dispatch(setUserData(data))
 
     } catch (e) {
-
       const error = e as AxiosError;
       if (error.response?.status === 401) {
         dispatch(changeAuthStatus(AuthorizationStatus.NoAuth))

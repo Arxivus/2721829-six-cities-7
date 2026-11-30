@@ -4,13 +4,13 @@ import { AuthorizationStatus } from "../../const"
 import { useSelector } from "react-redux/es/hooks/useSelector"
 import { useDispatch } from "react-redux"
 import { RootState, AppDispatch } from "../../store"
-import { changeAuthStatus, setUserData } from "../../store/action"
+import { changeAuthStatus, setUserData } from "../../store/user-process/user-reducer"
 
 const Header = () => {
     const dispatch = useDispatch<AppDispatch>()
 
-    const authStatus = useSelector((state: RootState) => state.authorizationStatus)
-    const user = useSelector((state: RootState) => state.user)
+    const authStatus = useSelector((state: RootState) => state.userInfo.authorizationStatus)
+    const user = useSelector((state: RootState) => state.userInfo.user)
 
     const handleSignOut = () => {
         localStorage.removeItem('six-cities-token')

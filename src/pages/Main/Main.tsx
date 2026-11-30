@@ -2,28 +2,30 @@ import OffersList from "../../components/offers-list/offers-list";
 import { City, Offer } from "../../types/types";
 import Map from "../../components/map/map";
 import CitiesList from "../../components/cities-list/cities-list";
-import { AuthorizationStatus, cities, filterVariants } from "../../const";
+import { cities, filterVariants } from "../../const";
 import { useDispatch } from "react-redux";
-import { changeCity, filterOffers } from "../../store/action";
+import { changeCity, filterOffers } from "../../store/offers-process/offers-reducer";
 import { useSelector } from "react-redux/es/hooks/useSelector";
-import { AppDispatch, RootState } from "../../store";
+import { AppDispatch } from '../../store/index';
 import { FilterVariants } from "../../components/filter-variants/filter-variants";
 import { Spinner } from "../../components/spinner/spinner";
 import Header from "../../components/header/header";
+import {
+  getCity,
+  getActiveMarker,
+  isLoadingOffers,
+  selectOffersByCity,
+} from '../../store/selectors'
 
-type MainPageProps = {
-  offers: Offer[],
-  offersCount: number;
-}
 
-const MainPage = ({ offers }: MainPageProps) => {
+const MainPage = () => {
 
   const dispatch = useDispatch<AppDispatch>()
 
-  const currentCity = useSelector((state: RootState) => state.city)
-  const currentOffers = offers.filter(offer => offer.city.name === currentCity?.name)
-  const activeMarker = useSelector((state: RootState) => state.activeMarker)
-  const isLoading = useSelector((state: RootState) => state.isLoadingOffers)
+  const currentCity = useSelector(getCity)
+  const currentOffers = useSelector(selectOffersByCity)
+  const activeMarker = useSelector(getActiveMarker)
+  const isLoading = useSelector(isLoadingOffers)
 
   const handleChangeCity = (newCity: City | undefined) => {
     if (!newCity) return

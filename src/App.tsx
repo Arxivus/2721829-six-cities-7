@@ -9,8 +9,7 @@ import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { useSelector } from "react-redux/es/hooks/useSelector";
 import { fetchAuthAction, fetchOffersAction } from './store/api-actions';
-import { AppDispatch } from './store';
-import { RootState } from './store';
+import { RootState, AppDispatch } from './store/index';
 
 
 const AppPaths = {
@@ -33,19 +32,12 @@ const App = () => {
 
   }, [dispatch])
 
-  const currentOffers = useSelector((state: RootState) => state.offers)
-
   return (
     <BrowserRouter>
       <Routes>
         <Route
           path={AppPaths.Main}
-          element={
-            <MainPage
-              offers={currentOffers}
-              offersCount={currentOffers.length}
-            />
-          }
+          element={<MainPage/>}
         />
         <Route
           path={AppPaths.Login}

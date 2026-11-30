@@ -12,7 +12,6 @@ const ReviewForm = ({ onSuccess }: ReviewFormProps) => {
     const { offerId } = useParams<{ offerId: string }>()
 
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [success, setSuccess] = useState(false)
     const [formData, setFormData] = useState({
         rating: null,
         review: ''
@@ -25,7 +24,6 @@ const ReviewForm = ({ onSuccess }: ReviewFormProps) => {
     const handleFieldChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target
         setFormData((prevData) => ({ ...prevData, [name]: name === 'rating' ? Number(value) : value }))
-        setSuccess(false);
     }
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
@@ -34,7 +32,6 @@ const ReviewForm = ({ onSuccess }: ReviewFormProps) => {
         if (!isValid || !offerId || isSubmitting) return
 
         setIsSubmitting(true)
-        setSuccess(false)
 
         try {
             await apiAxios.post(`/comments/${offerId}`, {
@@ -43,7 +40,6 @@ const ReviewForm = ({ onSuccess }: ReviewFormProps) => {
             })
 
             setFormData({ rating: null, review: '' })
-            setSuccess(true)
             onSuccess?.()
 
         } catch (e) {

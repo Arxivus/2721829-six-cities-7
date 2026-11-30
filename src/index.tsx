@@ -1,7 +1,7 @@
 import ReactDOM from 'react-dom/client';
 import { App } from './App';
 import { Provider } from 'react-redux';
-import { offersStore } from './store';
+import { offersStore } from './store/index';
 
 
 const root = ReactDOM.createRoot(

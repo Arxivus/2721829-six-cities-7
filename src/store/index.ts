@@ -1,11 +1,11 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { offersReducer } from "./reducer";
 import { createAPI } from "../api/api";
+import { rootReducer } from "./root-reducer";
 
 const apiAxios = createAPI()
 
 const offersStore = configureStore({
-    reducer: offersReducer,
+    reducer: rootReducer,
     middleware: (getDefaultMiddleware) =>
         getDefaultMiddleware({
             thunk: {
@@ -14,7 +14,7 @@ const offersStore = configureStore({
         })
 })
 
-type RootState = ReturnType<typeof offersStore.getState>;
+type RootState = ReturnType<typeof offersStore.getState>
 type AppDispatch = typeof offersStore.dispatch
 
 export {

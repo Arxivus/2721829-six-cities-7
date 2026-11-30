@@ -1,12 +1,11 @@
 import ReviewForm from "../../components/review-form/review-form";
-import { Link, Navigate } from "react-router-dom";
+import { Navigate } from "react-router-dom";
 import { AppPaths } from "../../App";
 import ReviewList from "../../components/review-list/review-list";
 import Map from "../../components/map/map";
 import OffersList from "../../components/offers-list/offers-list";
 import { Offer as OfferType, Review } from "../../types/types";
 import { useSelector } from "react-redux/es/hooks/useSelector";
-import { RootState } from "../../store";
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from "react";
 import { AuthorizationStatus } from "../../const";
@@ -14,13 +13,14 @@ import { getNearbyOffers, getOffer, getReviews } from "../../api/offer-api";
 import { Spinner } from "../../components/spinner/spinner";
 import { AxiosError } from "axios";
 import Header from "../../components/header/header";
+import { getAuthorizationStatus, getCity } from "../../store/selectors";
 
 
 const Offer = () => {
 
   const { offerId } = useParams<{ offerId: string }>()
-  const currentCity = useSelector((state: RootState) => state.city)
-  const authStatus = useSelector((state: RootState) => state.authorizationStatus)
+  const currentCity = useSelector(getCity)
+  const authStatus = useSelector(getAuthorizationStatus)
 
 
   const [offer, setOffer] = useState<OfferType | undefined>(undefined);
@@ -42,7 +42,7 @@ const Offer = () => {
           nearbyOffersData.status == 'fulfilled' &&
           reviewsData.status == 'fulfilled') {
 
-          const forMapOffers = [...nearbyOffersData.value.slice(0, 3), offerData.value]
+          const forMapOffers = nearbyOffersData.value.slice(0, 3)
 
           setOffer(offerData.value)
           setNearbyOffers(forMapOffers)
@@ -175,7 +175,7 @@ const Offer = () => {
                 {
                   currentCity && nearbyOffers ?
                     <section className="offer__map map container" style={{ maxWidth: '1144px', backgroundImage: 'none', overflow: 'hidden' }}>
-                      <Map offers={nearbyOffers} city={currentCity} activeMarker={offer.location} />
+                      <Map offers={[...nearbyOffers, offer]} city={currentCity} activeMarker={offer.location} />
                     </section>
                     : <></>
                 }
