@@ -1,11 +1,11 @@
 import ReviewForm from "../../components/review-form/review-form";
 import { Navigate } from "react-router-dom";
-import { AppPaths } from "../../App";
+import { AppPaths } from "../../app/app";
 import ReviewList from "../../components/review-list/review-list";
 import Map from "../../components/map/map";
 import OffersList from "../../components/offers-list/offers-list";
 import { Offer as OfferType, Review } from "../../types/types";
-import { useSelector } from "react-redux/es/hooks/useSelector";
+import { useSelector } from "react-redux";
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from "react";
 import { AuthorizationStatus } from "../../const";
@@ -14,6 +14,7 @@ import { Spinner } from "../../components/spinner/spinner";
 import { AxiosError } from "axios";
 import Header from "../../components/header/header";
 import { getAuthorizationStatus, getCity } from "../../store/selectors";
+import FavoriteButton from "../../components/favorite-button/favorite-button";
 
 
 const Offer = () => {
@@ -63,6 +64,13 @@ const Offer = () => {
 
   }, [offerId])
 
+  const handleFavoriteChange = (id: string, isFavorite: boolean) => {
+    setOffer(prev => prev && prev.id === id ? { ...prev, isFavorite } : prev)
+    setNearbyOffers(prev =>
+      prev?.map(o => o.id === id ? { ...o, isFavorite } : o) ?? prev
+    )
+  }
+
   return (
     notFound ? <Navigate to={AppPaths.NotFound} />
       :
@@ -98,17 +106,18 @@ const Offer = () => {
                       <h1 className="offer__name">
                         {offer?.title}
                       </h1>
-                      <button className="offer__bookmark-button button" type="button">
-                        <svg className="offer__bookmark-icon" width="31" height="33">
-                          <use xlinkHref="#icon-bookmark" />
-                        </svg>
-                        <span className="visually-hidden">To bookmarks</span>
-                      </button>
+                      <FavoriteButton
+                        offer={offer}
+                        elementName={'offer'}
+                        isAutorized={authStatus === AuthorizationStatus.Auth}
+                        isBig={true}
+                        onFavoriteChange={handleFavoriteChange}
+                      />
                     </div>
 
                     <div className="offer__rating rating">
                       <div className="offer__stars rating__stars">
-                        <span style={{ width: `${Math.floor(offer.rating / 5 * 100)}%` }}></span>
+                        <span style={{ width: `${Math.round(offer.rating) * 20}%` }}></span>
                         <span className="visually-hidden">Rating</span>
                       </div>
                       <span className="offer__rating-value rating__value">{offer.rating}</span>
@@ -116,7 +125,7 @@ const Offer = () => {
 
                     <ul className="offer__features">
                       <li className="offer__feature offer__feature--entire">{offer.type}</li>
-                      <li className="offer__feature offer__feature--bedrooms">{offer.bedrooms} Bedrooms</li>
+                      <li className="offer__feature offer__feature--bedrooms">{offer.bedrooms > 1 ? `${offer.bedrooms} Bedrooms` : `${offer.bedrooms} Bedroom`}</li>
                       <li className="offer__feature offer__feature--adults">Max {offer.maxAdults} adults</li>
                     </ul>
 

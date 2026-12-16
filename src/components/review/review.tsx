@@ -1,7 +1,7 @@
-import { User, Review } from "../../types/types"
+import { Review } from "../../types/types"
 
 
-const ReviewItem = ({ id, date, user, comment, rating }: Review) => {
+const ReviewItem = ({ date, user, comment, rating }: Review) => {
 
     return (
         <li className="reviews__item">
@@ -16,7 +16,7 @@ const ReviewItem = ({ id, date, user, comment, rating }: Review) => {
             <div className="reviews__info">
                 <div className="reviews__rating rating">
                     <div className="reviews__stars rating__stars">
-                        <span style={{ width: "80%" }}></span>
+                        <span style={{ width: `${Math.round(rating) * 20}%` }}></span>
                         <span className="visually-hidden">Rating</span>
                     </div>
                 </div>
@@ -24,7 +24,7 @@ const ReviewItem = ({ id, date, user, comment, rating }: Review) => {
                     {comment}
                 </p>
                 <time className="reviews__time" dateTime={date}>
-                    {new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    {new Date(date).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })}
                 </time>
             </div>
         </li>

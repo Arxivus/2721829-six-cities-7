@@ -5,11 +5,12 @@ type ReviewListProps = {
 }
 
 const ReviewList = ({ reviews }: ReviewListProps) => {
+    const viewedReviews = reviews.sort((r1, r2) => r2.date.localeCompare(r1.date)).slice(0, 10)
 
     return (
         <ul className="reviews__list">
             {
-                reviews.map( review => (
+                viewedReviews.map(review => (
                     <ReviewItem key={review.id} {...review} />
                 ))
             }

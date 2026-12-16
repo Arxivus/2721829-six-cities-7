@@ -1,5 +1,5 @@
 import { Navigate } from "react-router-dom"
-import { AppPaths } from "../../App"
+import { AppPaths } from "../../app/app"
 import { useSelector } from "react-redux"
 import { AuthorizationStatus,  } from "../../const"
 import { getAuthorizationStatus } from "../../store/selectors"

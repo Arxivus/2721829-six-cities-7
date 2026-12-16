@@ -1,6 +1,6 @@
 import { ChangeEvent, useState, Fragment, FormEvent } from "react"
 import { useParams } from "react-router-dom"
-import { apiAxios } from "../../store"
+import { apiAxios } from "../../store/store"
 import { AxiosError } from "axios"
 
 type ReviewFormProps = {

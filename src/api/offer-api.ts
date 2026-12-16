@@ -1,5 +1,5 @@
 import { Offer, Review } from '../types/types';
-import { apiAxios } from '../store';
+import { apiAxios } from '../store/store';
 
 const getData = async <T>(url: string): Promise<T> => {
   const { data } = await apiAxios.get<T>(url)

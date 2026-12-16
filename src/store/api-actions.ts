@@ -5,7 +5,7 @@ import { AuthData, Offer, UserInfo } from "../types/types";
 import { AuthorizationStatus } from "../const";
 import { fillByFavorites, fillByOffers, setLoadingStatus, updateFavoriteOffers } from "./offers-process/offers-reducer";
 import { changeAuthStatus, setUserData } from "./user-process/user-reducer";
-import { RootState } from ".";
+import { RootState } from "./store";
 
 const fetchOffersAction = createAsyncThunk<void, undefined, {
   state: RootState,

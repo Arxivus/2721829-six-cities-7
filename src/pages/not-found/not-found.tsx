@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import './not-found.css'
-import { AppPaths } from "../../App";
+import { AppPaths } from "../../app/app";
 
 const NotFound = () => {
 

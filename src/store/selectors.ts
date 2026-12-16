@@ -1,5 +1,5 @@
 import { createSelector } from "@reduxjs/toolkit";
-import { RootState } from ".";
+import { RootState } from "./store";
 import { AuthorizationStatus } from "../const";
 
 const getCity = (state: RootState) => state.offers.city

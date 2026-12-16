@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 import OffersList from "../../components/offers-list/offers-list";
-import { AppPaths } from "../../App";
+import { AppPaths } from "../../app/app";
 import { Link } from "react-router-dom";
 import Header from "../../components/header/header";
 import { getFavoriteOffers } from "../../store/selectors";

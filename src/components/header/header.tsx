@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom"
-import { AppPaths } from "../../App"
+import { AppPaths } from "../../app/app"
 import { AuthorizationStatus } from "../../const"
-import { useSelector } from "react-redux/es/hooks/useSelector"
-import { useDispatch } from "react-redux"
-import { AppDispatch } from "../../store"
+import { useDispatch, useSelector } from "react-redux"
+import { AppDispatch } from "../../store/store"
 import { changeAuthStatus, setUserData } from "../../store/user-process/user-reducer"
 import { getAuthorizationStatus, getFavoriteOffers, getUser } from "../../store/selectors"
 
@@ -50,12 +49,14 @@ const Header = () => {
                                             </Link>
                                         </li>
                                         <li className="header__nav-item">
-                                            <span
-                                                className="header__signout"
-                                                onClick={handleSignOut}
-                                            >
-                                                Sign out
-                                            </span>
+                                            <a className="header__nav-link">
+                                                <span
+                                                    className="header__signout "
+                                                    onClick={handleSignOut}
+                                                >
+                                                    Sign out
+                                                </span>
+                                            </a>
                                         </li>
                                     </>
                                     :

@@ -14,7 +14,7 @@ const initialState: UserState = {
 
 const userSlice = createSlice({
   name: 'user',
-  initialState,
+  initialState, 
   reducers: {
     changeAuthStatus: (state, action: PayloadAction<string>) => {
       state.authorizationStatus = action.payload

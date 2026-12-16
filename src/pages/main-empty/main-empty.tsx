@@ -1,11 +1,10 @@
 import CitiesList from "../../components/cities-list/cities-list"
 import Header from "../../components/header/header"
 import { cities } from "../../const"
-import { useSelector } from "react-redux/es/hooks/useSelector"
 import { getCity, } from "../../store/selectors"
 import { City } from "../../types/types"
-import { useDispatch } from "react-redux"
-import { AppDispatch } from "../../store"
+import { useDispatch, useSelector } from "react-redux"
+import { AppDispatch } from "../../store/store"
 import { changeCity } from "../../store/offers-process/offers-reducer"
 
 const MainEmpty = () => {

@@ -15,7 +15,7 @@ const FilterVariants = ({ variants, filterBy }: FilterVariantsProps) => {
         <form className="places__sorting" action="#" method="get">
             <span className="places__sorting-caption" style={{ paddingRight: '10px' }}>Sort by</span>
             <span className="places__sorting-type" tabIndex={0} onClick={() => setIsOpen(isOpen ? false : true)}>
-                Popular
+                {currentVariant}
                 <svg className="places__sorting-arrow" width="7" height="4">
                     <use xlinkHref="#icon-arrow-select"></use>
                 </svg>
@@ -31,6 +31,7 @@ const FilterVariants = ({ variants, filterBy }: FilterVariantsProps) => {
                                 onClick={() => {
                                     filterBy(variant)
                                     setCurrentVariant(variant)
+                                    setIsOpen(false)
                                 }}
                             >
                                 {variant}
@@ -39,7 +40,7 @@ const FilterVariants = ({ variants, filterBy }: FilterVariantsProps) => {
                     }
                 </ul>}
         </form>
-    ) /* places__option--active */
+    )
 }
 
 export {
