@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom'
 import FavoriteButton from './favorite-button'
 import { AppPaths } from '../../app/app'
 import * as apiActions from '../../store/api-actions'
+import { makeMockOffer } from '../../utils/mocks'
 
 const mockNavigate = vi.fn()
 
@@ -17,10 +18,10 @@ vi.mock('react-router-dom', async (importOriginal) => {
   }
 })
 
-const mockOffer = {
+const mockOffer = makeMockOffer({
   id: 'offer-1',
   isFavorite: false,
-} as any
+})
 
 const createStore = () => configureStore({
   reducer: {

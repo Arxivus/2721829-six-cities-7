@@ -1,23 +1,9 @@
 import { describe, it, expect, afterEach } from 'vitest';
 import { render, screen, cleanup } from '@testing-library/react';
 import { ReviewItem } from './review';
-import { Review } from '../../types/types';
-
-
-const mockReview = {
-    id: 'r1',
-    date: '2024-05-15',
-    user: {
-        name: 'Alice',
-        avatarUrl: 'img/avatar-alice.png',
-    },
-    comment: 'Great place to stay!',
-    rating: 4,
-
-} as Review
+import { mockReview } from '../../utils/mocks';
 
 afterEach(cleanup)
-
 
 describe('ReviewItem component', () => {
     it('Must render review item with user info, comment, rating and date', () => {

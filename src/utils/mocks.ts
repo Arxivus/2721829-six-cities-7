@@ -1,6 +1,6 @@
 import { AuthorizationStatus, cities } from '../const';
 import type { RootState } from '../store/store';
-import { Location, Offer, City } from '../types/types';
+import { Location, Offer, City, Review } from '../types/types';
 
 const mockLocation: Location = {
     latitude: 50.500000,
@@ -30,6 +30,18 @@ const makeMockOffer = (initialState: Partial<Offer> = {}): Offer => ({
 
 } as Offer)
 
+const mockReview = {
+    id: 'r1',
+    date: '2024-05-15',
+    user: {
+        name: 'Alice',
+        avatarUrl: 'img/avatar-alice.png',
+    },
+    comment: 'Great place to stay!',
+    rating: 4,
+
+} as Review
+
 const makeFakeStore = (
     initialState: Partial<RootState> = {}
 
@@ -55,6 +67,7 @@ const makeFakeStore = (
 export {
     mockLocation,
     mockCity,
+    mockReview,
     makeMockOffer,
     makeFakeStore
 }
