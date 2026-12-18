@@ -7,8 +7,8 @@ const useMap = (
   city: City
 ): Map | null => {
 
-  const [map, setMap] = useState<Map | null>(null)
-  const isRenderedRef = useRef<boolean>(false)
+  const [map, setMap] = useState<Map | null>(null);
+  const isRenderedRef = useRef<boolean>(false);
 
   useEffect(() => {
     if (mapRef.current !== null && !isRenderedRef.current) {
@@ -20,7 +20,7 @@ const useMap = (
         },
         zoom: 10
 
-      })
+      });
 
       const layer = new TileLayer('https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5hzs_1_3be011be1d525c2bd59e0e8b',
         {
@@ -28,16 +28,16 @@ const useMap = (
             '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
         }
 
-      )
+      );
 
-      instance.addLayer(layer)
+      instance.addLayer(layer);
 
-      setMap(instance)
-      isRenderedRef.current = true
+      setMap(instance);
+      isRenderedRef.current = true;
     }
-  }, [mapRef, city])
+  }, [mapRef, city]);
 
-  return map
-}
+  return map;
+};
 
-export default useMap
+export default useMap;

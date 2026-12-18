@@ -8,11 +8,11 @@ import { useSelector } from 'react-redux';
 
 vi.mock('react-redux', () => ({
   useSelector: vi.fn(),
-}))
+}));
 
-afterEach(cleanup)
+afterEach(cleanup);
 
-const mockedUseSelector = vi.mocked(useSelector)
+const mockedUseSelector = vi.mocked(useSelector);
 
 const renderPrivateRoute = () =>
   render(
@@ -29,37 +29,37 @@ const renderPrivateRoute = () =>
         <Route path={AppPaths.Login} element={<div>Login page</div>} />
       </Routes>
     </MemoryRouter>
-  )
+  );
 
 describe('PrivateRoute component', () => {
   beforeEach(() => {
-    vi.clearAllMocks()
-  })
+    vi.clearAllMocks();
+  });
 
   it('Must render children when user is authorized', () => {
-    mockedUseSelector.mockReturnValue(AuthorizationStatus.Auth)
-    renderPrivateRoute()
+    mockedUseSelector.mockReturnValue(AuthorizationStatus.Auth);
+    renderPrivateRoute();
 
-    expect(screen.getByText('Private content')).toBeInTheDocument()
-  })
+    expect(screen.getByText('Private content')).toBeInTheDocument();
+  });
 
   it('Must redirect to login page when user is not authorized', () => {
-    mockedUseSelector.mockReturnValue(AuthorizationStatus.NoAuth)
+    mockedUseSelector.mockReturnValue(AuthorizationStatus.NoAuth);
 
-    renderPrivateRoute()
+    renderPrivateRoute();
 
-    expect(screen.getByText('Login page')).toBeInTheDocument()
-    expect(screen.queryByText('Private content')).not.toBeInTheDocument()
+    expect(screen.getByText('Login page')).toBeInTheDocument();
+    expect(screen.queryByText('Private content')).not.toBeInTheDocument();
 
-  })
+  });
 
   it('Must redirect to login page when authorization status is unknown', () => {
-    mockedUseSelector.mockReturnValue(AuthorizationStatus.Unknown)
+    mockedUseSelector.mockReturnValue(AuthorizationStatus.Unknown);
 
-    renderPrivateRoute()
+    renderPrivateRoute();
 
-    expect(screen.getByText('Login page')).toBeInTheDocument()
-    expect(screen.queryByText('Private content')).not.toBeInTheDocument()
+    expect(screen.getByText('Login page')).toBeInTheDocument();
+    expect(screen.queryByText('Private content')).not.toBeInTheDocument();
 
-  })
-})
+  });
+});

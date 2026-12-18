@@ -5,11 +5,11 @@ import { Spinner } from './spinner';
 describe('Spinner component', () => {
   it('should render spinner wrapper with inner spinner element', () => {
     const { container } = render(<Spinner />);
-    const wrapper = container.querySelector('.spinner-wrapper')
-    const spinner = wrapper?.querySelector('.spinner')
+    const wrapper = container.querySelector('.spinner-wrapper');
+    const spinner = wrapper?.querySelector('.spinner');
 
-    expect(wrapper).toBeInTheDocument()
-    expect(spinner).toBeInTheDocument()
-    
-  })
-})
+    expect(wrapper).toBeInTheDocument();
+    expect(spinner).toBeInTheDocument();
+
+  });
+});

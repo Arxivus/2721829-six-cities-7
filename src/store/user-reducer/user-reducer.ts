@@ -3,30 +3,30 @@ import { AuthorizationStatus } from '../../const';
 import { UserInfo } from '../../types/types';
 
 interface UserState {
-  authorizationStatus: string
-  user: UserInfo | undefined
+  authorizationStatus: string;
+  user: UserInfo | undefined;
 }
 
 const initialState: UserState = {
   authorizationStatus: AuthorizationStatus.Unknown,
   user: undefined
-}
+};
 
 const userSlice = createSlice({
   name: 'user',
-  initialState, 
+  initialState,
   reducers: {
     changeAuthStatus: (state, action: PayloadAction<string>) => {
-      state.authorizationStatus = action.payload
+      state.authorizationStatus = action.payload;
 
     },
     setUserData: (state, action: PayloadAction<UserInfo | undefined>) => {
-      state.user = action.payload
+      state.user = action.payload;
 
     }
   }
-})
+});
 
-export const { changeAuthStatus, setUserData } = userSlice.actions
+export const { changeAuthStatus, setUserData } = userSlice.actions;
 
-export default userSlice.reducer
+export default userSlice.reducer;

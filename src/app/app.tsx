@@ -7,7 +7,7 @@ import Offer from '../pages/offer/offer';
 import PrivateRoute from '../components/private-route/private-route';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { fetchAuthAction, fetchFavoritesAction, fetchOffersAction } from '../store/api-actions';
+import { fetchAuthAction, fetchFavoritesAction, fetchOffersAction } from '../store/api-actions/api-actions';
 import { AppDispatch } from '../store/store';
 
 
@@ -18,19 +18,19 @@ const AppPaths = {
   Offer: '/offer/:offerId',
   NotFound: '*'
 
-} as const
+} as const;
 
 
 const App = () => {
 
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    dispatch(fetchOffersAction())
-    dispatch(fetchAuthAction())
-    dispatch(fetchFavoritesAction())
+    dispatch(fetchOffersAction());
+    dispatch(fetchAuthAction());
+    dispatch(fetchFavoritesAction());
 
-  }, [dispatch])
+  }, [dispatch]);
 
   return (
     <Routes>
@@ -59,10 +59,10 @@ const App = () => {
         element={<NotFound />}
       />
     </Routes>
-  )
-}
+  );
+};
 
 export {
   App,
   AppPaths
-}
+};

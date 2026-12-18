@@ -17,7 +17,7 @@ const withHistory = (
   >
     {component}
   </Router>
-)
+);
 
 const withStore = (
   component: ReactNode,
@@ -28,15 +28,15 @@ const withStore = (
     reducer: rootReducer,
     preloadedState: initialState as RootState,
 
-  })
+  });
 
   return {
     withStoreComponent: <Provider store={store}>{component}</Provider>,
     mockStore: store,
-  }
-}
+  };
+};
 
 export {
   withHistory,
   withStore
-} 
+};

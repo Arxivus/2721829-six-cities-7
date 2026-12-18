@@ -3,8 +3,8 @@ import { MemoryHistory, createMemoryHistory } from 'history';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { App, AppPaths } from './app';
 import { withHistory, withStore } from '../utils/mock-component';
-import { makeMockOffer, makeFakeStore } from '../utils/mocks';
-import { AuthorizationStatus, cities } from '../const';
+import { makeFakeStore } from '../utils/mocks';
+import { AuthorizationStatus } from '../const';
 
 vi.mock('../store/api-actions', () => ({
   fetchOffersAction: vi.fn(() => ({ type: 'offers/fetch' })),
@@ -14,56 +14,56 @@ vi.mock('../store/api-actions', () => ({
   fetchNearbyOffersAction: vi.fn(() => ({ type: 'nearby/fetch' })),
   fetchReviewsAction: vi.fn(() => ({ type: 'reviews/fetch' }))
 
-}))
+}));
 
 vi.mock('../pages/offer/offer', () => ({
   default: () => <h1>Offer Page</h1>,
 }));
 
 describe('Application Routing', () => {
-  let mockHistory: MemoryHistory
+  let mockHistory: MemoryHistory;
 
   beforeEach(() => {
-    mockHistory = createMemoryHistory()
-  })
+    mockHistory = createMemoryHistory();
+  });
 
   afterEach(() => {
-    cleanup()
-  })
+    cleanup();
+  });
 
   it('Must render "MainPage" when user navigate to "/"', () => {
-    mockHistory.push(AppPaths.Main)
+    mockHistory.push(AppPaths.Main);
 
-    const withHistoryComponent = withHistory(<App />, mockHistory)
+    const withHistoryComponent = withHistory(<App />, mockHistory);
     const { withStoreComponent } = withStore(
       withHistoryComponent,
       makeFakeStore()
-    )
+    );
 
-    render(withStoreComponent)
+    render(withStoreComponent);
 
-    expect(screen.getByText(/No places to stay available/i)).toBeInTheDocument()
-  })
+    expect(screen.getByText(/No places to stay available/i)).toBeInTheDocument();
+  });
 
   it('Must render "Login" when user navigate to "/login"', () => {
-    mockHistory.push(AppPaths.Login)
+    mockHistory.push(AppPaths.Login);
 
-    const withHistoryComponent = withHistory(<App />, mockHistory)
+    const withHistoryComponent = withHistory(<App />, mockHistory);
     const { withStoreComponent } = withStore(
       withHistoryComponent,
       makeFakeStore()
-    )
+    );
 
-    render(withStoreComponent)
+    render(withStoreComponent);
 
-    expect(screen.getByText(/E-mail/i)).toBeInTheDocument()
-    expect(screen.getByText(/Password/i)).toBeInTheDocument()
-  })
+    expect(screen.getByText(/E-mail/i)).toBeInTheDocument();
+    expect(screen.getByText(/Password/i)).toBeInTheDocument();
+  });
 
   it('Must render "Favorites" when user navigate to "/favorites" and is authorized', () => {
-    mockHistory.push(AppPaths.Favorites)
+    mockHistory.push(AppPaths.Favorites);
 
-    const withHistoryComponent = withHistory(<App />, mockHistory)
+    const withHistoryComponent = withHistory(<App />, mockHistory);
     const { withStoreComponent } = withStore(
       withHistoryComponent,
       makeFakeStore({
@@ -72,40 +72,40 @@ describe('Application Routing', () => {
           user: undefined,
         },
       })
-    )
+    );
 
-    render(withStoreComponent)
+    render(withStoreComponent);
 
-    
-    expect(screen.getByText(/Nothing yet saved\./i)).toBeInTheDocument()
-  })
+
+    expect(screen.getByText(/Nothing yet saved\./i)).toBeInTheDocument();
+  });
 
   it('Must render "Offer" when user navigate to "/offer/:offerId"', () => {
-    mockHistory.push('/offer/1')
+    mockHistory.push('/offer/1');
 
-    const withHistoryComponent = withHistory(<App />, mockHistory)
+    const withHistoryComponent = withHistory(<App />, mockHistory);
     const { withStoreComponent } = withStore(
       withHistoryComponent,
       makeFakeStore()
-    )
+    );
 
-    render(withStoreComponent)
-    expect(screen.getByText('Offer Page')).toBeInTheDocument()
-  
-  })
+    render(withStoreComponent);
+    expect(screen.getByText('Offer Page')).toBeInTheDocument();
+
+  });
 
   it('Must render "NotFound" when user navigate to non-existent route', () => {
-    mockHistory.push('/unknown-route')
+    mockHistory.push('/unknown-route');
 
-    const withHistoryComponent = withHistory(<App />, mockHistory)
+    const withHistoryComponent = withHistory(<App />, mockHistory);
     const { withStoreComponent } = withStore(
       withHistoryComponent,
       makeFakeStore()
-    )
+    );
 
-    render(withStoreComponent)
+    render(withStoreComponent);
 
-    expect(screen.getByText(/Страница не найдена\.\.\./i)).toBeInTheDocument()
-  
-  })
-})
+    expect(screen.getByText(/Страница не найдена\.\.\./i)).toBeInTheDocument();
+
+  });
+});
