@@ -1,10 +1,7 @@
-import './spinner.css'
+import './spinner.css';
 
-export const Spinner = () => {
-    
-    return (
-        <div className="spinner-wrapper">
-            <div className="spinner" />
-        </div>
-    )
-}
+export const Spinner = () => (
+  <div className="spinner-wrapper">
+    <div className="spinner" />
+  </div>
+);

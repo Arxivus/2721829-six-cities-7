@@ -1,43 +1,52 @@
-import { Link, useNavigate } from "react-router-dom";
-import { AppPaths } from "../../App";
-import { AppDispatch } from "../../store";
-import { useDispatch } from "react-redux";
-import { useState } from "react";
-import { logInAction } from "../../store/api-actions";
-import { AuthData } from "../../types/types";
-import { FormEvent, ChangeEvent } from "react";
+import { Link, useNavigate } from 'react-router-dom';
+import { AppPaths } from '../../app/app';
+import { AppDispatch } from '../../store/store';
+import { useDispatch } from 'react-redux';
+import { useState } from 'react';
+import { logInAction } from '../../store/api-actions/api-actions';
+import { AuthData, City } from '../../types/types';
+import { FormEvent, ChangeEvent } from 'react';
+import { changeCity } from '../../store/offers-reducer/offers-reducer';
+import { cities } from '../../const';
 
 const Login = () => {
 
-  const dispatch = useDispatch<AppDispatch>()
-  const [formData, setFormData] = useState<AuthData>({ email: '', password: '' })
-  const navigate = useNavigate()
+  const dispatch = useDispatch<AppDispatch>();
+  const [formData, setFormData] = useState<AuthData>({ email: '', password: '' });
+  const navigate = useNavigate();
+  const randomCity = cities[Math.floor(Math.random() * cities.length)];
 
 
   const handleFieldChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const { name, value } = e.target
-    setFormData(data => ({ ...data, [name]: value }))
-  }
+    const { name, value } = e.target;
+    setFormData((data) => ({ ...data, [name]: value }));
+  };
 
   const handleFormSubmit = async (e: FormEvent) => {
-    e.preventDefault()
-    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d).+$/
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    e.preventDefault();
+    const passwordPattern = /^(?=.*[A-Za-z])(?=.*\d).+$/;
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    const email = formData?.email
-    const password = formData?.password
+    const email = formData?.email;
+    const password = formData?.password;
 
     if (emailPattern.test(email) && passwordPattern.test(password)) {
-      const result = await dispatch(logInAction({ email, password }))
+      const result = await dispatch(logInAction({ email, password }));
 
       if (logInAction.fulfilled.match(result)) {
-        navigate(AppPaths.Main)
+        navigate(AppPaths.Main);
 
       }
-    } else {
-      console.log('Неверный логин или пароль');
     }
-  }
+  };
+
+  const handleChangeCity = (newCity: City | undefined) => {
+    if (!newCity) {
+      return;
+    }
+
+    dispatch(changeCity(newCity));
+  };
 
   return (
     <div className="page page--gray page--login">
@@ -85,23 +94,31 @@ const Login = () => {
               <button
                 className="login__submit form__submit button"
                 type="submit"
-                onClick={handleFormSubmit}
+                onClick={(e) => {
+                  void handleFormSubmit(e);
+                }}
               >
                 Sign in
               </button>
             </form>
           </section>
           <section className="locations locations--login locations--current">
-            <div className="locations__item">
-              <a className="locations__item-link" href="#">
-                <span>Amsterdam</span>
-              </a>
+            <div
+              className="locations__item"
+              onClick={() => handleChangeCity(randomCity)}
+            >
+              <Link
+                to={AppPaths.Main}
+                className="locations__item-link"
+              >
+                <span>{randomCity.name}</span>
+              </Link>
             </div>
           </section>
         </div>
       </main>
     </div>
-  )
+  );
 };
 
 export default Login;

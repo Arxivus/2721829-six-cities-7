@@ -1,28 +1,24 @@
-import { City } from "../../types/types"
+import { City } from '../../types/types';
 
 type CitiesListProps = {
-    cities: City[]
-    currentCity?: City
-    changeCurrentCity: (city: City) => void
+    cities: City[];
+    currentCity?: City;
+    changeCurrentCity: (city: City) => void;
 }
 
-const CitiesList = ({ cities, currentCity, changeCurrentCity }: CitiesListProps) => {
+const CitiesList = ({ cities, currentCity, changeCurrentCity }: CitiesListProps) => (
+  <ul className="locations__list tabs__list">
+    {cities.map((city) => (
+      <li className="locations__item" key={city.name}>
+        <span
+          className={`locations__item-link tabs__item ${currentCity?.name === city.name ? 'tabs__item--active' : ''}`}
+          onClick={() => changeCurrentCity(city)}
+        >
+          <span>{city.name}</span>
+        </span>
+      </li>
+    ))}
+  </ul>
+);
 
-    return (
-        <ul className="locations__list tabs__list">
-            {cities.map((city, index) => (
-                <li className="locations__item" key={index}>
-                    <a
-                        className={`locations__item-link tabs__item ${currentCity?.name == city.name ? 'tabs__item--active' : ''}`}
-                        href="#"
-                        onClick={() => changeCurrentCity(city)}
-                    >
-                        <span>{city.name}</span>
-                    </a>
-                </li>
-            ))}
-        </ul>
-    )
-}
-
-export default CitiesList
+export default CitiesList;

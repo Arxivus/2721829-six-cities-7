@@ -1,26 +1,27 @@
-import ReviewForm from "../../components/review-form/review-form";
-import { Navigate } from "react-router-dom";
-import { AppPaths } from "../../App";
-import ReviewList from "../../components/review-list/review-list";
-import Map from "../../components/map/map";
-import OffersList from "../../components/offers-list/offers-list";
-import { Offer as OfferType, Review } from "../../types/types";
-import { useSelector } from "react-redux/es/hooks/useSelector";
+import ReviewForm from '../../components/review-form/review-form';
+import { Navigate } from 'react-router-dom';
+import { AppPaths } from '../../app/app';
+import ReviewList from '../../components/review-list/review-list';
+import Map from '../../components/map/map';
+import OffersList from '../../components/offers-list/offers-list';
+import { Offer as OfferType, Review } from '../../types/types';
+import { useSelector } from 'react-redux';
 import { useParams } from 'react-router-dom';
-import { useEffect, useState } from "react";
-import { AuthorizationStatus } from "../../const";
-import { getNearbyOffers, getOffer, getReviews } from "../../api/offer-api";
-import { Spinner } from "../../components/spinner/spinner";
-import { AxiosError } from "axios";
-import Header from "../../components/header/header";
-import { getAuthorizationStatus, getCity } from "../../store/selectors";
+import { useEffect, useState } from 'react';
+import { AuthorizationStatus } from '../../const';
+import { getNearbyOffers, getOffer, getReviews } from '../../api/offer-api';
+import { Spinner } from '../../components/spinner/spinner';
+import { AxiosError } from 'axios';
+import Header from '../../components/header/header';
+import { getAuthorizationStatus, getCity } from '../../store/selectors/selectors';
+import FavoriteButton from '../../components/favorite-button/favorite-button';
 
 
 const Offer = () => {
 
-  const { offerId } = useParams<{ offerId: string }>()
-  const currentCity = useSelector(getCity)
-  const authStatus = useSelector(getAuthorizationStatus)
+  const { offerId } = useParams<{ offerId: string }>();
+  const currentCity = useSelector(getCity);
+  const authStatus = useSelector(getAuthorizationStatus);
 
 
   const [offer, setOffer] = useState<OfferType | undefined>(undefined);
@@ -31,37 +32,46 @@ const Offer = () => {
 
 
   useEffect(() => {
-    if (!offerId) return
+    if (!offerId) {
+      return;
+    }
 
-    setIsLoading(true)
-    setNotFound(false)
+    setIsLoading(true);
+    setNotFound(false);
 
     Promise.allSettled([getOffer(offerId), getNearbyOffers(offerId), getReviews(offerId)])
       .then(([offerData, nearbyOffersData, reviewsData]) => {
-        if (offerData.status == 'fulfilled' &&
-          nearbyOffersData.status == 'fulfilled' &&
-          reviewsData.status == 'fulfilled') {
+        if (offerData.status === 'fulfilled' &&
+          nearbyOffersData.status === 'fulfilled' &&
+          reviewsData.status === 'fulfilled') {
 
-          const forMapOffers = nearbyOffersData.value.slice(0, 3)
+          const forMapOffers = nearbyOffersData.value.slice(0, 3);
 
-          setOffer(offerData.value)
-          setNearbyOffers(forMapOffers)
-          setReviews(reviewsData.value)
+          setOffer(offerData.value);
+          setNearbyOffers(forMapOffers);
+          setReviews(reviewsData.value);
         }
 
       })
       .catch((e) => {
         const error = e as AxiosError;
         if (error.response?.status === 404) {
-          setNotFound(true)
+          setNotFound(true);
 
         } else {
-          console.error(e)
+          throw e;
         }
       })
-      .finally(() => setIsLoading(false))
+      .finally(() => setIsLoading(false));
 
-  }, [offerId])
+  }, [offerId]);
+
+  const handleFavoriteChange = (id: string, isFavorite: boolean) => {
+    setOffer((prev) => prev && prev.id === id ? { ...prev, isFavorite } : prev);
+    setNearbyOffers((prev) =>
+      prev?.map((o) => o.id === id ? { ...o, isFavorite } : o) ?? prev
+    );
+  };
 
   return (
     notFound ? <Navigate to={AppPaths.NotFound} />
@@ -75,8 +85,8 @@ const Offer = () => {
                 <div className="offer__gallery-container container">
                   <div className="offer__gallery">
                     {
-                      offer.images.map((imageUrl, index) => (
-                        <div key={index} className="offer__image-wrapper">
+                      offer.images.map((imageUrl) => (
+                        <div key={offer.id} className="offer__image-wrapper">
                           <img className="offer__image" src={imageUrl} alt="Photo studio" />
                         </div>
                       ))
@@ -98,17 +108,18 @@ const Offer = () => {
                       <h1 className="offer__name">
                         {offer?.title}
                       </h1>
-                      <button className="offer__bookmark-button button" type="button">
-                        <svg className="offer__bookmark-icon" width="31" height="33">
-                          <use xlinkHref="#icon-bookmark" />
-                        </svg>
-                        <span className="visually-hidden">To bookmarks</span>
-                      </button>
+                      <FavoriteButton
+                        offer={offer}
+                        elementName={'offer'}
+                        isAutorized={authStatus === AuthorizationStatus.Auth}
+                        isBig
+                        onFavoriteChange={handleFavoriteChange}
+                      />
                     </div>
 
                     <div className="offer__rating rating">
                       <div className="offer__stars rating__stars">
-                        <span style={{ width: `${Math.floor(offer.rating / 5 * 100)}%` }}></span>
+                        <span style={{ width: `${Math.round(offer.rating) * 20}%` }}></span>
                         <span className="visually-hidden">Rating</span>
                       </div>
                       <span className="offer__rating-value rating__value">{offer.rating}</span>
@@ -116,7 +127,7 @@ const Offer = () => {
 
                     <ul className="offer__features">
                       <li className="offer__feature offer__feature--entire">{offer.type}</li>
-                      <li className="offer__feature offer__feature--bedrooms">{offer.bedrooms} Bedrooms</li>
+                      <li className="offer__feature offer__feature--bedrooms">{offer.bedrooms > 1 ? `${offer.bedrooms} Bedrooms` : `${offer.bedrooms} Bedroom`}</li>
                       <li className="offer__feature offer__feature--adults">Max {offer.maxAdults} adults</li>
                     </ul>
 
@@ -154,7 +165,7 @@ const Offer = () => {
                           />
                         </div>
                         <span className="offer__user-name">{offer.host.name}</span>
-                        <span className="offer__user-status">{offer.host.isPro === true ? "Pro" : ""}</span>
+                        <span className="offer__user-status">{offer.host.isPro === true ? 'Pro' : ''}</span>
                       </div>
                       <div className="offer__description">
                         <p className="offer__text">
@@ -170,18 +181,20 @@ const Offer = () => {
                       <ReviewList reviews={reviews} />
                       {authStatus === AuthorizationStatus.Auth &&
                         <ReviewForm onSuccess={() => {
-                          if (offerId) getReviews(offerId).then(setReviews).catch(console.error)
-                        }} />
-                      }
+                          if (offerId) {
+                            getReviews(offerId).then(setReviews);
+                          }
+                        }}
+                        />}
                     </section>
                   </div>
                 </div>
                 {
-                  currentCity && nearbyOffers ?
+                  currentCity && nearbyOffers && (
                     <section className="offer__map map container" style={{ maxWidth: '1144px', backgroundImage: 'none', overflow: 'hidden' }}>
                       <Map offers={[...nearbyOffers, offer]} city={currentCity} activeMarker={offer.location} />
                     </section>
-                    : <></>
+                  )
                 }
               </section>
 
@@ -200,7 +213,7 @@ const Offer = () => {
             <Spinner />
         }
       </div>
-  )
+  );
 };
 
 export default Offer;

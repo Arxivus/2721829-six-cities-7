@@ -1,53 +1,38 @@
-import { Offer } from "../../types/types";
-import { Link, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux/es/hooks/useSelector";
-import { setActiveMarker } from "../../store/offers-process/offers-reducer";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "../../store";
-import { addToFavorites } from "../../store/api-actions";
-import { MouseEvent } from 'react';
-import { getActiveMarker, getAuthorizationStatus } from "../../store/selectors";
-import { AuthorizationStatus } from "../../const";
-import { AppPaths } from "../../App";
+import { Offer } from '../../types/types';
+import { Link } from 'react-router-dom';
+import { setActiveMarker } from '../../store/offers-reducer/offers-reducer';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch } from '../../store/store';
+import { getActiveMarker, getAuthorizationStatus } from '../../store/selectors/selectors';
+import { AuthorizationStatus } from '../../const';
+import FavoriteButton from '../favorite-button/favorite-button';
 
 type OfferCardProps = {
-  offer: Offer
-  isStyleFavorite?: boolean
+  offer: Offer;
+  isStyleFavorite?: boolean;
+  onFavoriteChange?: (id: string, isFavorite: boolean) => void;
 }
 
-const OfferCard = ({ offer, isStyleFavorite = false }: OfferCardProps) => {
+const OfferCard = ({ offer, isStyleFavorite = false, onFavoriteChange }: OfferCardProps) => {
 
-  const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
-  const navigate = useNavigate()
+  const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-  const dispatch = useDispatch<AppDispatch>()
-  const activeMarker = useSelector(getActiveMarker)
-  const isAutorized = useSelector(getAuthorizationStatus) == AuthorizationStatus.Auth
+  const dispatch = useDispatch<AppDispatch>();
+  const activeMarker = useSelector(getActiveMarker);
+  const isAutorized = useSelector(getAuthorizationStatus) === AuthorizationStatus.Auth;
 
   const handleCardHover = () => {
-    dispatch(setActiveMarker(offer.location))
-  }
+    dispatch(setActiveMarker(offer.location));
+  };
 
   const handleCardLeave = () => {
-    const offerLat = offer.location.latitude
-    const offerLon = offer.location.longitude
+    const offerLat = offer.location.latitude;
+    const offerLon = offer.location.longitude;
 
-    if (activeMarker && offerLat == activeMarker.latitude && offerLon == activeMarker.longitude) {
-      dispatch(setActiveMarker(undefined))
+    if (activeMarker && offerLat === activeMarker.latitude && offerLon === activeMarker.longitude) {
+      dispatch(setActiveMarker(undefined));
     }
-  }
-
-  const handleClickFavorite = (e: MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation()
-    e.preventDefault()
-
-    if (!isAutorized) navigate(AppPaths.Login)
-
-    else {
-      const [id, status] = [offer.id, offer.isFavorite ? 0 : 1]
-      dispatch(addToFavorites({ id, status }))
-    }
-  }
+  };
 
   return (
     <Link to={`/offer/${offer.id}`}>
@@ -57,11 +42,11 @@ const OfferCard = ({ offer, isStyleFavorite = false }: OfferCardProps) => {
         onMouseLeave={handleCardLeave}
       >
 
-        {offer.isPremium ?
+        {offer.isPremium && (
           <div className="place-card__mark">
             <span>Premium</span>
           </div>
-          : <></>}
+        )}
 
         <div className={`${isStyleFavorite ? 'favorites__image-wrapper' : 'cities__image-wrapper'} place-card__image-wrapper`}>
           <img className="place-card__image" src={offer.previewImage} width={`${isStyleFavorite ? 150 : 260}`} height="200" alt="Place image" />
@@ -72,20 +57,17 @@ const OfferCard = ({ offer, isStyleFavorite = false }: OfferCardProps) => {
               <b className="place-card__price-value">&euro;{offer.price}</b>
               <span className="place-card__price-text">&#47;&nbsp;night</span>
             </div>
-            <button
-              className={` ${offer.isFavorite ? 'place-card__bookmark-button--active' : ''} place-card__bookmark-button button`}
-              type="button"
-              onClick={handleClickFavorite}
-            >
-              <svg className="place-card__bookmark-icon" width="18" height="19">
-                <use xlinkHref="#icon-bookmark"></use>
-              </svg>
-              <span className="visually-hidden">To bookmarks</span>
-            </button>
+            <FavoriteButton
+              offer={offer}
+              elementName={'place-card'}
+              isBig={false}
+              isAutorized={isAutorized}
+              onFavoriteChange={onFavoriteChange}
+            />
           </div>
           <div className="place-card__rating rating">
             <div className="place-card__stars rating__stars">
-              <span style={{ width: `${offer.rating * 20}%` }}></span>
+              <span style={{ width: `${Math.round(offer.rating) * 20}%` }}></span>
               <span className="visually-hidden">Rating</span>
             </div>
           </div>
@@ -98,7 +80,7 @@ const OfferCard = ({ offer, isStyleFavorite = false }: OfferCardProps) => {
         </div>
       </article>
     </Link>
-  )
-}
+  );
+};
 
-export default OfferCard
+export default OfferCard;
